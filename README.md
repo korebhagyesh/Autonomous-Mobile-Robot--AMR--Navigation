@@ -19,6 +19,10 @@ with minimal human intervention.
 A LiDAR-equipped differential-drive mobile robot integrating
 mapping, localization, path planning and autonomous motion control.
 
+## Gazebo Warehouse Environment
+
+![Gazebo Warehouse Environment](docs/media/warehouse_gazebo.png)
+
 ## Warehouse Map
 
 ![Warehouse Map](docs/media/warehouse_map.png)
