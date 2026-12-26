@@ -1,0 +1,11 @@
+
+# ROS 2 generated files
+/build/
+/install/
+/log/
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

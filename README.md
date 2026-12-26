@@ -1,0 +1,150 @@
+# Autonomous Mobile Robot Navigation in an Industrial Warehouse
+
+## Project Overview
+
+A simulation-based autonomous mobile robot (AMR) developed using
+ROS 2 Jazzy, Gazebo Harmonic, SLAM Toolbox and Nav2.
+
+The robot maps an industrial warehouse, estimates its position,
+detects obstacles and autonomously navigates between designated locations.
+
+## Problem Statement
+
+Industrial warehouses require autonomous material transportation
+systems capable of navigating around storage racks and obstacles
+with minimal human intervention.
+
+## Proposed Solution
+
+A LiDAR-equipped differential-drive mobile robot integrating
+mapping, localization, path planning and autonomous motion control.
+
+## Warehouse Map
+
+![Warehouse Map](docs/media/warehouse_map.png)
+
+## Demonstration
+
+[Watch the autonomous warehouse navigation mission](docs/media/warehouse_navigation_demo.mp4)
+
+## Features
+
+- Custom differential-drive robot using URDF and SDF
+- Simulated 12 x 10 m industrial warehouse
+- 360-degree LiDAR sensor
+- ROS 2 and Gazebo integration
+- LiDAR-based reactive obstacle detection and stopping
+- Differential-drive odometry calibration
+- SLAM-based occupancy grid mapping
+- AMCL localization
+- Nav2 path planning and motion control
+- Automated multi-goal warehouse navigation
+- RViz visualization
+
+## System Architecture
+
+Gazebo Simulation
+        |
+ROS 2 Bridge
+        |
+LiDAR + Odometry + TF
+        |
+SLAM Toolbox / AMCL
+        |
+Nav2 Planner and Controller
+        |
+Velocity Commands
+        |
+Differential Drive Robot
+
+## Technologies
+
+- ROS 2 Jazzy
+- Ubuntu 24.04 / WSL2
+- Gazebo Harmonic
+- Python
+- URDF and SDF
+- SLAM Toolbox
+- Nav2
+- RViz2
+- Git and GitHub
+
+## Configuration
+
+| Parameter | Value |
+|---|---|
+| Warehouse dimensions | 12 x 10 m |
+| LiDAR field of view | 360 degrees |
+| Maximum LiDAR range | 8 m |
+| Wheel radius | 0.05 m |
+| Calibrated wheel separation | 0.271 m |
+| Map resolution | 0.05 m/pixel |
+| Saved map dimensions | 243 x 203 pixels |
+| Configured maximum linear velocity | 0.40 m/s |
+| Configured maximum angular velocity | 0.60 rad/s |
+
+## Build and Run
+
+Prerequisites: ROS 2 Jazzy, Gazebo Harmonic, ros_gz,
+SLAM Toolbox, Nav2 and RViz2.
+
+Build the workspace:
+
+    source /opt/ros/jazzy/setup.bash
+    colcon build --symlink-install
+    source install/setup.bash
+
+Launch the autonomous navigation system:
+
+    ros2 launch amr_basics warehouse_navigation.launch.py
+
+In a separate terminal, execute the automated mission:
+
+    source /opt/ros/jazzy/setup.bash
+    source install/setup.bash
+    bash scripts/run_warehouse_mission.sh
+
+## Automated Warehouse Mission
+
+1. Navigate from the initial position to Rack A.
+2. Travel towards the pallet obstacles.
+3. Turn around.
+4. Return autonomously to the warehouse centre.
+
+## Validation Results
+
+| Test | Result |
+|---|---|
+| Differential-drive motion | Passed |
+| LiDAR visualization | Passed |
+| Reactive obstacle stopping | Passed |
+| Odometry calibration | Completed |
+| Warehouse SLAM mapping | Passed |
+| Map saving and loading | Passed |
+| AMCL localization | Operational |
+| Nav2 single-goal navigation | Passed |
+| Automated multi-goal mission | Succeeded |
+| Restart and repeat mission | Succeeded |
+
+The final automated mission returned:
+
+    error_code: 0
+    Goal finished with status: SUCCEEDED
+    WAREHOUSE MISSION COMPLETED SUCCESSFULLY
+
+## Limitations and Future Improvements
+
+- Validation is currently simulation-based.
+- Configured velocity limits are not measured peak speeds.
+- Physical robot deployment and dynamic obstacle testing
+  are planned future improvements.
+- Additional improvements include multi-robot coordination,
+  automated docking and warehouse task scheduling.
+
+## Author
+
+Bhagyesh Sanjay Kore
+
+Master of Engineering - Mechatronics and Robotics
+
+Robotics and Industrial Automation Portfolio
