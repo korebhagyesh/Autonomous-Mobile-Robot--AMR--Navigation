@@ -145,6 +145,33 @@ The final automated mission returned:
 - Additional improvements include multi-robot coordination,
   automated docking and warehouse task scheduling.
 
+## Research Background and References
+
+This project implements an autonomous warehouse mobile robot
+using established research-backed robotics frameworks and
+probabilistic localization methods.
+
+1. Macenski, S., et al. (2020).
+   [The Marathon 2: A Navigation System](https://arxiv.org/abs/2003.00368).
+   IEEE/RSJ International Conference on Intelligent Robots
+   and Systems (IROS).
+   - Navigation2 architecture and autonomous navigation.
+
+2. Macenski, S., & Jambrecic, I. (2021).
+   [SLAM Toolbox: SLAM for the Dynamic World](https://doi.org/10.21105/joss.02783).
+   Journal of Open Source Software, 6(61), 2783.
+   - LiDAR-based mapping and occupancy grid generation.
+
+3. Fox, D., Burgard, W., Dellaert, F., & Thrun, S. (1999).
+   [Monte Carlo Localization: Efficient Position Estimation for Mobile Robots](https://publications.ri.cmu.edu/monte-carlo-localization-efficient-position-estimation-for-mobile-robots).
+   AAAI.
+   - Probabilistic mobile robot localization.
+
+The project is an independent simulation-based system
+integration and validation exercise using these established
+technologies, rather than a reproduction of the original
+research experiments.
+
 ## Author
 
 Bhagyesh Sanjay Kore
